@@ -56,7 +56,7 @@
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <fcntl.h>
-#if !defined(_PLATFORM_RASPBERRYPI_)
+#if !defined(_PLATFORM_RASPBERRYPI_) && !defined(_PLATFORM_BANANAPI_R4_)
 #include <sys/types.h>
 #endif
 #include <unistd.h>
@@ -94,7 +94,7 @@
 #include "platform_hal.h"
 #endif
 //Added for lxcserver thread function
-#if defined(_PLATFORM_RASPBERRYPI_)
+#if defined(_PLATFORM_RASPBERRYPI_) || defined(_PLATFORM_BANANAPI_R4_)
 #define PORT 8081
 #endif
 
@@ -213,7 +213,7 @@ void GWPROV_PRINT(const char *format, ...)
 #define ETHWAN_FILE     "/nvram/ETHWAN_ENABLE"
 #endif
 
-#if !defined(_PLATFORM_RASPBERRYPI_)
+#if !defined(_PLATFORM_RASPBERRYPI_) && !defined(_PLATFORM_BANANAPI_R4_)
 static void _get_shell_output (FILE *fp, char *buf, int len);
 #endif
 
@@ -1202,7 +1202,7 @@ static void *GWP_sysevent_threadfunc(void *data)
                   ERR_CHK(rc);
                   if ((ind == 0) && (rc == EOK)){
                       if (!webui_started) { 
-#if defined(_PLATFORM_RASPBERRYPI_)
+#if defined(_PLATFORM_RASPBERRYPI_) || defined(_PLATFORM_BANANAPI_R4_)
                           GWPROV_PRINT(" bridge-status = %s start webgui.sh \n", val );
                           v_secure_system("/bin/sh /etc/webgui.sh &");
 #elif  defined(_CBR2_PRODUCT_REQ_)
@@ -1311,7 +1311,7 @@ static void *GWP_sysevent_threadfunc(void *data)
                   /* Coverity Issue Fix - CID:79291 : UnInitialised varible  */
                   unsigned char soladdr[ NETUTILS_IPv6_GLOBAL_ADDR_LEN / sizeof(unsigned char) ] = {0} ;
                   inet_pton(AF_INET6, val, v6addr);
-#if !defined(_PLATFORM_RASPBERRYPI_)
+#if !defined(_PLATFORM_RASPBERRYPI_) && !defined(_PLATFORM_BANANAPI_R4_)
                   getMultiCastGroupAddress(v6addr,soladdr);
 #endif
                   inet_ntop(AF_INET6, soladdr, val, sizeof(val));
@@ -1586,7 +1586,7 @@ STATIC void LAN_start(void)
    return;
 }
 
-#if !defined(_PLATFORM_RASPBERRYPI_)
+#if !defined(_PLATFORM_RASPBERRYPI_) && !defined(_PLATFORM_BANANAPI_R4_)
 static void _get_shell_output (FILE *fp, char *buf, int len)
 {
     if (fp == NULL)
